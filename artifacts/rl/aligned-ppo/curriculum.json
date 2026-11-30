@@ -1,0 +1,58 @@
+{
+  "transitions": [
+    {
+      "step": 32768,
+      "from_stage": 0,
+      "to_stage": 1,
+      "reason": "residence_deadline",
+      "episodes": 100,
+      "arrival": 0.09,
+      "collision": 0.0,
+      "safe": 0.09
+    },
+    {
+      "step": 98304,
+      "from_stage": 1,
+      "to_stage": 2,
+      "reason": "residence_deadline",
+      "episodes": 100,
+      "arrival": 0.64,
+      "collision": 0.0,
+      "safe": 0.64
+    },
+    {
+      "step": 173328,
+      "from_stage": 2,
+      "to_stage": 3,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.0,
+      "safe": 0.75
+    },
+    {
+      "step": 300876,
+      "from_stage": 3,
+      "to_stage": 4,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.01,
+      "safe": 0.75
+    }
+  ],
+  "min_steps": [
+    16384,
+    32768,
+    49152,
+    65536
+  ],
+  "max_steps": [
+    32768,
+    65536,
+    98304,
+    131072
+  ],
+  "easier_case_fraction": 0.25,
+  "scope": "Training-only readiness with residence deadlines; not test-set promotion"
+}

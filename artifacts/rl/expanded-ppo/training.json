@@ -1,0 +1,39 @@
+{
+  "generator": "v2",
+  "seed": 42,
+  "requested_steps": 200704,
+  "actual_steps": 200704,
+  "elapsed_seconds": 26.823315875022672,
+  "device": "cpu",
+  "training_case_seeds": [
+    0,
+    999999
+  ],
+  "evaluation_case_seeds": [
+    1000000,
+    1000019
+  ],
+  "selection": "Final checkpoint; no evaluation-based selection",
+  "fingerprint": "29a30cc64ddd8fc795dbef0bd320a24bd922a58db5dc8fa7bac1cc05260b3d00",
+  "checkpoint_sha256": "839e1a207da7846159918d8174771d694e754c4add9a806b210f69344c6f2eec",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  },
+  "hyperparameters": {
+    "n_envs": 4,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.005,
+    "net_arch": [
+      64,
+      64
+    ]
+  }
+}

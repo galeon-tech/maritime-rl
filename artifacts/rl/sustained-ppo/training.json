@@ -1,0 +1,42 @@
+{
+  "curriculum_version": "adaptive_mixed_v4",
+  "reward_version": "navigation",
+  "curriculum": true,
+  "generator": "v4",
+  "seed": 42,
+  "requested_steps": 602112,
+  "actual_steps": 602112,
+  "elapsed_seconds": 361.0232367090066,
+  "device": "cpu",
+  "training_case_seeds": [
+    0,
+    999999
+  ],
+  "evaluation_case_seeds": [
+    1000000,
+    1000019
+  ],
+  "selection": "Final checkpoint; no evaluation-based selection",
+  "fingerprint": "881730ab7bd4a0c33257b6a358dc262946f6e8a34260e12b5b9f72667b31d7ad",
+  "checkpoint_sha256": "8edcef643566f45cde63edd7071931fecec98911ddbd03f1c3a3489ffc269c55",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  },
+  "hyperparameters": {
+    "n_envs": 4,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.005,
+    "net_arch": [
+      64,
+      64
+    ]
+  }
+}

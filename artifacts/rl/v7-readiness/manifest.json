@@ -1,0 +1,40 @@
+{
+  "steps": 602112,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "raw",
+    "filtered"
+  ],
+  "source": {
+    "core.py": "0070bdca94ed9fc8b85ebec665926e2d7ab5652ecd1598a20f2a72c8c30bfba7",
+    "routing.py": "dd8fb7b36ba4a3a4479c2110f6265f585588425fe9449c028bac20ee7e1e7163",
+    "traffic.py": "c8414d3f0e61ce408a38576f154ea2fff11099dfc5962efa66bb33f3824f9cc3",
+    "planner.py": "833bc06f27a17aecced3c347bbdee64b312d1db7dbf34f35a5eb1739ad830cac",
+    "benchmark.py": "7fa4053834facf46d79f68f06a0dbbfb2990fc722cc02a8f2937a8dc7c8f2936",
+    "navigation_rules.py": "dfea7dc15c217223a8f9de04f830c3b86d5023dee9dbfffc6b90ef5549bf84ac",
+    "recording.py": "403298893c1e83ce206d6d7821cb8f163393a653dcf134275dffb68ba1238fba",
+    "rl/env.py": "b670a53157b5032440ea71d63462483542d3ff6f41e5b8f10f21d9e45a2b46b9",
+    "rl/rules.py": "c304882c9194f126e3d6d73570c88249f12435473e28eb8c11e2d653c73a8700",
+    "rl/generator.py": "ad0c48f8c3a8b5780b7df14b03e174a3cfaf450642bc166f4804c5c59f0a31af",
+    "rl/generator_v4.py": "d7e590790c0cb7a483d98212b49da186c10aeff388e614b6bb96adea57350240",
+    "rl/curriculum_v4.py": "c51a745070635449314d39263a776f8487cd96b395c13e43b77283e64ea5485f",
+    "rl/history.py": "165d70831d0fa655df7bab79e3530f6441190fdf79f41d462791ffb7873fbf2d",
+    "v5/control.py": "d7d3f7924ebc4a28ac22634911b442986065c9955d3fa32f5d9870db24374bf3",
+    "v5/encounters.py": "d86643a7c0fb5b8b1d7356f4177a6753744c06269ebbd829536536342527382f",
+    "v5/mission.py": "63fa58aefb6b75bcc13dc7c8f26a5e6ecbd6f608fd3e3d1d54a8117b0495672c",
+    "v6/env.py": "65cc405abe37abd07e51530741116999308df11c4bb6aac7fbf7e5e3a6fbc1d7",
+    "v6/control.py": "aa025b29c2232043340a3032df496cfb88a45edf983871b47f7e091d65073ea0",
+    "v6/train.py": "87188732ce14a845759f581c2fdd60a8bd346b64cd774139131e583c5e7a9a28",
+    "experiments/ablation.py": "067108d408e83918dd1efb3e1406811308c60780f1f5ebc017b0b1ae9a2e6d19",
+    "v7/env.py": "a22b4a0e762bf5781e237a69434c0f66e9891f69aba27a3aa91fc20a53ac5302",
+    "v7/experiment.py": "e2ddad4a228c9778912bc43411dc52f0d6c5a911144115dad794188a1e403326",
+    "v7/metrics.py": "f4a418109705c11bd786a31f53c93d3dfd515ba42b0ccf47f95340af7734a060"
+  },
+  "case_sha256": "d57f5f8ae1c844a2eb7a04b2d3c7bd3ee1863c61734b57da8be45325b50683e7",
+  "scope": "Matched V6 action space, rewards, readiness gate, rehearsal and PPO settings. Only training overrides differ. Final checkpoints, three paired seeds, previously inspected regression cases; not a fresh holdout. Seed 42 is the prespecified default movie, not a selected winner.",
+  "clearance": "Swept hull-to-hull/obstacle clearance: <30m proximity, <20m margin breach, <=0 collision. Entry counts are per contact; durations count any contact once per simulated second. Thresholds are research choices."
+}

@@ -1,0 +1,658 @@
+{
+  "protocol": "Same frozen cases, dynamics, V5 safety rewards/checks, filter and scenario deadlines. Checkpoint steps and seeds are recorded separately; no outcome-based selection. V6 uses joint exact-hold/fine-course actions and trains without overrides; V5 trained filtered. Two changes, not a single-factor ablation. Previously inspected regression suites, not fresh holdouts. No legal certification.",
+  "training_steps": {
+    "v5": 602112,
+    "v6": 602112
+  },
+  "training_seeds": {
+    "v5": 42,
+    "v6": 42
+  },
+  "checkpoint_sha256": {
+    "v5": "691424e33f37a09df9ad0df4ae87d0640bfbbb3dcd1155f45373daeb5f2c86c8",
+    "v6": "9b268ff01f824ccfdd05ec6356ccecf1833f962c71a3f336de7ca0f09ba45bfe"
+  },
+  "case_sha256": {
+    "cases.json": "a0a98f83d83bf78f2fc0425c6bede190c282a3fdb932c1ef388fbf76a43e9e23",
+    "stress-cases.json": "2097a34672f77b9dc1744e76512d84ca4397d89bfd9d18fd86b09c766af555e1"
+  },
+  "source_sha256": "92e4e459de5bbcf6a966a362418ae87289f0c944a103e4da4132aedaa8f91535",
+  "summary": {
+    "all": {
+      "v5_raw": {
+        "cases": 113,
+        "arrivals": 86,
+        "collisions": 8,
+        "timeouts": 19,
+        "margin_breaches": 23,
+        "safe_arrivals": 76,
+        "rule_flagged_runs": 85,
+        "proposed_rule_counts": {
+          "clearance_prediction": 987,
+          "rule14_port": 52,
+          "rule17_hold": 1278,
+          "rule13_16_keep_clear": 164,
+          "rule17c_port": 285,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 53
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 987,
+          "rule14_port": 52,
+          "rule17_hold": 1278,
+          "rule13_16_keep_clear": 164,
+          "rule17c_port": 285,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 53
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -1.7139797962470953,
+        "mean_arrival_seconds": 274.1279069767442
+      },
+      "v5_filtered": {
+        "cases": 113,
+        "arrivals": 86,
+        "collisions": 0,
+        "timeouts": 27,
+        "margin_breaches": 3,
+        "safe_arrivals": 85,
+        "rule_flagged_runs": 3,
+        "proposed_rule_counts": {
+          "clearance_prediction": 1778,
+          "rule14_port": 43,
+          "rule17_hold": 1317,
+          "rule13_16_keep_clear": 261,
+          "rule17c_port": 472,
+          "rule14_inaction": 1,
+          "rule15_cross_ahead": 67
+        },
+        "executed_rule_counts": {
+          "rule15_cross_ahead": 2,
+          "clearance_prediction": 39,
+          "rule13_16_keep_clear": 12
+        },
+        "interventions": 2905,
+        "infeasible_decisions": 41,
+        "worst_clearance_m": 12.679894721751129,
+        "mean_arrival_seconds": 272.9418604651163
+      },
+      "v6_raw": {
+        "cases": 113,
+        "arrivals": 24,
+        "collisions": 10,
+        "timeouts": 79,
+        "margin_breaches": 30,
+        "safe_arrivals": 19,
+        "rule_flagged_runs": 75,
+        "proposed_rule_counts": {
+          "rule14_port": 31,
+          "rule17_hold": 1046,
+          "clearance_prediction": 1216,
+          "rule13_16_keep_clear": 403,
+          "rule14_inaction": 25,
+          "rule17c_port": 232,
+          "rule15_cross_ahead": 78
+        },
+        "executed_rule_counts": {
+          "rule14_port": 31,
+          "rule17_hold": 1046,
+          "clearance_prediction": 1216,
+          "rule13_16_keep_clear": 403,
+          "rule14_inaction": 25,
+          "rule17c_port": 232,
+          "rule15_cross_ahead": 78
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -2.2973021230979134,
+        "mean_arrival_seconds": 318.125
+      },
+      "v6_filtered": {
+        "cases": 113,
+        "arrivals": 26,
+        "collisions": 0,
+        "timeouts": 87,
+        "margin_breaches": 1,
+        "safe_arrivals": 26,
+        "rule_flagged_runs": 2,
+        "proposed_rule_counts": {
+          "rule14_port": 58,
+          "rule17_hold": 1031,
+          "clearance_prediction": 1493,
+          "rule13_16_keep_clear": 357,
+          "rule14_inaction": 8,
+          "rule17c_port": 459,
+          "rule15_cross_ahead": 13
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 18
+        },
+        "interventions": 2307,
+        "infeasible_decisions": 18,
+        "worst_clearance_m": 8.968963921043374,
+        "mean_arrival_seconds": 292.11538461538464
+      }
+    },
+    "existing": {
+      "v5_raw": {
+        "cases": 73,
+        "arrivals": 63,
+        "collisions": 2,
+        "timeouts": 8,
+        "margin_breaches": 8,
+        "safe_arrivals": 58,
+        "rule_flagged_runs": 46,
+        "proposed_rule_counts": {
+          "clearance_prediction": 310,
+          "rule14_port": 48,
+          "rule17_hold": 574,
+          "rule13_16_keep_clear": 51,
+          "rule17c_port": 61,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 18
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 310,
+          "rule14_port": 48,
+          "rule17_hold": 574,
+          "rule13_16_keep_clear": 51,
+          "rule17c_port": 61,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 18
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -1.7139797962470953,
+        "mean_arrival_seconds": 246.22222222222223
+      },
+      "v5_filtered": {
+        "cases": 73,
+        "arrivals": 64,
+        "collisions": 0,
+        "timeouts": 9,
+        "margin_breaches": 0,
+        "safe_arrivals": 64,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "clearance_prediction": 784,
+          "rule14_port": 31,
+          "rule17_hold": 497,
+          "rule13_16_keep_clear": 51,
+          "rule17c_port": 143,
+          "rule14_inaction": 1,
+          "rule15_cross_ahead": 5
+        },
+        "executed_rule_counts": {},
+        "interventions": 1186,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 20.05707869209638,
+        "mean_arrival_seconds": 242.5
+      },
+      "v6_raw": {
+        "cases": 73,
+        "arrivals": 20,
+        "collisions": 6,
+        "timeouts": 47,
+        "margin_breaches": 22,
+        "safe_arrivals": 16,
+        "rule_flagged_runs": 45,
+        "proposed_rule_counts": {
+          "rule14_port": 6,
+          "rule17_hold": 456,
+          "clearance_prediction": 798,
+          "rule13_16_keep_clear": 347,
+          "rule14_inaction": 23,
+          "rule17c_port": 62,
+          "rule15_cross_ahead": 61
+        },
+        "executed_rule_counts": {
+          "rule14_port": 6,
+          "rule17_hold": 456,
+          "clearance_prediction": 798,
+          "rule13_16_keep_clear": 347,
+          "rule14_inaction": 23,
+          "rule17c_port": 62,
+          "rule15_cross_ahead": 61
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -2.2973021230979134,
+        "mean_arrival_seconds": 301.55
+      },
+      "v6_filtered": {
+        "cases": 73,
+        "arrivals": 25,
+        "collisions": 0,
+        "timeouts": 48,
+        "margin_breaches": 1,
+        "safe_arrivals": 25,
+        "rule_flagged_runs": 1,
+        "proposed_rule_counts": {
+          "rule14_port": 17,
+          "rule17_hold": 271,
+          "clearance_prediction": 820,
+          "rule13_16_keep_clear": 241,
+          "rule14_inaction": 7,
+          "rule17c_port": 95,
+          "rule15_cross_ahead": 13
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 15
+        },
+        "interventions": 964,
+        "infeasible_decisions": 15,
+        "worst_clearance_m": 8.968963921043374,
+        "mean_arrival_seconds": 289.48
+      }
+    },
+    "canonical": {
+      "v5_raw": {
+        "cases": 13,
+        "arrivals": 12,
+        "collisions": 0,
+        "timeouts": 1,
+        "margin_breaches": 1,
+        "safe_arrivals": 11,
+        "rule_flagged_runs": 6,
+        "proposed_rule_counts": {
+          "clearance_prediction": 34,
+          "rule14_port": 5,
+          "rule17_hold": 54
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 34,
+          "rule14_port": 5,
+          "rule17_hold": 54
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 15.478413338432869,
+        "mean_arrival_seconds": 261.5833333333333
+      },
+      "v5_filtered": {
+        "cases": 13,
+        "arrivals": 11,
+        "collisions": 0,
+        "timeouts": 2,
+        "margin_breaches": 0,
+        "safe_arrivals": 11,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "clearance_prediction": 264,
+          "rule14_port": 3,
+          "rule17_hold": 42
+        },
+        "executed_rule_counts": {},
+        "interventions": 286,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 21.14052924237316,
+        "mean_arrival_seconds": 259.54545454545456
+      },
+      "v6_raw": {
+        "cases": 13,
+        "arrivals": 5,
+        "collisions": 1,
+        "timeouts": 7,
+        "margin_breaches": 4,
+        "safe_arrivals": 3,
+        "rule_flagged_runs": 8,
+        "proposed_rule_counts": {
+          "rule14_port": 4,
+          "rule17_hold": 143,
+          "clearance_prediction": 125,
+          "rule13_16_keep_clear": 35,
+          "rule14_inaction": 13,
+          "rule17c_port": 25
+        },
+        "executed_rule_counts": {
+          "rule14_port": 4,
+          "rule17_hold": 143,
+          "clearance_prediction": 125,
+          "rule13_16_keep_clear": 35,
+          "rule14_inaction": 13,
+          "rule17c_port": 25
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -0.21888417799415816,
+        "mean_arrival_seconds": 331.0
+      },
+      "v6_filtered": {
+        "cases": 13,
+        "arrivals": 5,
+        "collisions": 0,
+        "timeouts": 8,
+        "margin_breaches": 0,
+        "safe_arrivals": 5,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "rule14_port": 4,
+          "rule17_hold": 42,
+          "clearance_prediction": 67,
+          "rule13_16_keep_clear": 3,
+          "rule14_inaction": 1,
+          "rule17c_port": 6
+        },
+        "executed_rule_counts": {},
+        "interventions": 84,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 20.731900036130863,
+        "mean_arrival_seconds": 307.4
+      }
+    },
+    "stress": {
+      "v5_raw": {
+        "cases": 40,
+        "arrivals": 23,
+        "collisions": 6,
+        "timeouts": 11,
+        "margin_breaches": 15,
+        "safe_arrivals": 18,
+        "rule_flagged_runs": 39,
+        "proposed_rule_counts": {
+          "clearance_prediction": 677,
+          "rule13_16_keep_clear": 113,
+          "rule15_cross_ahead": 35,
+          "rule17_hold": 704,
+          "rule17c_port": 224,
+          "rule14_port": 4
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 677,
+          "rule13_16_keep_clear": 113,
+          "rule15_cross_ahead": 35,
+          "rule17_hold": 704,
+          "rule17c_port": 224,
+          "rule14_port": 4
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -1.1818230350932764,
+        "mean_arrival_seconds": 350.5652173913044
+      },
+      "v5_filtered": {
+        "cases": 40,
+        "arrivals": 22,
+        "collisions": 0,
+        "timeouts": 18,
+        "margin_breaches": 3,
+        "safe_arrivals": 21,
+        "rule_flagged_runs": 3,
+        "proposed_rule_counts": {
+          "clearance_prediction": 994,
+          "rule13_16_keep_clear": 210,
+          "rule15_cross_ahead": 62,
+          "rule17_hold": 820,
+          "rule17c_port": 329,
+          "rule14_port": 12
+        },
+        "executed_rule_counts": {
+          "rule15_cross_ahead": 2,
+          "clearance_prediction": 39,
+          "rule13_16_keep_clear": 12
+        },
+        "interventions": 1719,
+        "infeasible_decisions": 41,
+        "worst_clearance_m": 12.679894721751129,
+        "mean_arrival_seconds": 361.5
+      },
+      "v6_raw": {
+        "cases": 40,
+        "arrivals": 4,
+        "collisions": 4,
+        "timeouts": 32,
+        "margin_breaches": 8,
+        "safe_arrivals": 3,
+        "rule_flagged_runs": 30,
+        "proposed_rule_counts": {
+          "clearance_prediction": 418,
+          "rule13_16_keep_clear": 56,
+          "rule15_cross_ahead": 17,
+          "rule17_hold": 590,
+          "rule17c_port": 170,
+          "rule14_port": 25,
+          "rule14_inaction": 2
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 418,
+          "rule13_16_keep_clear": 56,
+          "rule15_cross_ahead": 17,
+          "rule17_hold": 590,
+          "rule17c_port": 170,
+          "rule14_port": 25,
+          "rule14_inaction": 2
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -1.7279269496121081,
+        "mean_arrival_seconds": 401.0
+      },
+      "v6_filtered": {
+        "cases": 40,
+        "arrivals": 1,
+        "collisions": 0,
+        "timeouts": 39,
+        "margin_breaches": 0,
+        "safe_arrivals": 1,
+        "rule_flagged_runs": 1,
+        "proposed_rule_counts": {
+          "clearance_prediction": 673,
+          "rule13_16_keep_clear": 116,
+          "rule17_hold": 760,
+          "rule17c_port": 364,
+          "rule14_port": 41,
+          "rule14_inaction": 1
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 3
+        },
+        "interventions": 1343,
+        "infeasible_decisions": 3,
+        "worst_clearance_m": 20.053057012941473,
+        "mean_arrival_seconds": 358.0
+      }
+    },
+    "v1": {
+      "v5_raw": {
+        "cases": 20,
+        "arrivals": 17,
+        "collisions": 0,
+        "timeouts": 3,
+        "margin_breaches": 1,
+        "safe_arrivals": 16,
+        "rule_flagged_runs": 10,
+        "proposed_rule_counts": {
+          "rule17_hold": 172,
+          "clearance_prediction": 45,
+          "rule13_16_keep_clear": 3
+        },
+        "executed_rule_counts": {
+          "rule17_hold": 172,
+          "clearance_prediction": 45,
+          "rule13_16_keep_clear": 3
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 7.07185187222356,
+        "mean_arrival_seconds": 225.76470588235293
+      },
+      "v5_filtered": {
+        "cases": 20,
+        "arrivals": 17,
+        "collisions": 0,
+        "timeouts": 3,
+        "margin_breaches": 0,
+        "safe_arrivals": 17,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "rule17_hold": 49,
+          "clearance_prediction": 89,
+          "rule13_16_keep_clear": 3
+        },
+        "executed_rule_counts": {},
+        "interventions": 108,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 20.059431867302823,
+        "mean_arrival_seconds": 218.0
+      },
+      "v6_raw": {
+        "cases": 20,
+        "arrivals": 7,
+        "collisions": 1,
+        "timeouts": 12,
+        "margin_breaches": 6,
+        "safe_arrivals": 5,
+        "rule_flagged_runs": 11,
+        "proposed_rule_counts": {
+          "clearance_prediction": 185,
+          "rule13_16_keep_clear": 161,
+          "rule17_hold": 146,
+          "rule14_inaction": 9
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 185,
+          "rule13_16_keep_clear": 161,
+          "rule17_hold": 146,
+          "rule14_inaction": 9
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -0.6606507656018352,
+        "mean_arrival_seconds": 303.2857142857143
+      },
+      "v6_filtered": {
+        "cases": 20,
+        "arrivals": 9,
+        "collisions": 0,
+        "timeouts": 11,
+        "margin_breaches": 0,
+        "safe_arrivals": 9,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "clearance_prediction": 31,
+          "rule13_16_keep_clear": 24,
+          "rule17_hold": 16,
+          "rule14_inaction": 5
+        },
+        "executed_rule_counts": {},
+        "interventions": 47,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 21.632143822870322,
+        "mean_arrival_seconds": 306.6666666666667
+      }
+    },
+    "v2": {
+      "v5_raw": {
+        "cases": 40,
+        "arrivals": 34,
+        "collisions": 2,
+        "timeouts": 4,
+        "margin_breaches": 6,
+        "safe_arrivals": 31,
+        "rule_flagged_runs": 30,
+        "proposed_rule_counts": {
+          "rule17_hold": 348,
+          "clearance_prediction": 231,
+          "rule17c_port": 61,
+          "rule13_16_keep_clear": 48,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 18,
+          "rule14_port": 43
+        },
+        "executed_rule_counts": {
+          "rule17_hold": 348,
+          "clearance_prediction": 231,
+          "rule17c_port": 61,
+          "rule13_16_keep_clear": 48,
+          "rule14_inaction": 2,
+          "rule15_cross_ahead": 18,
+          "rule14_port": 43
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -1.7139797962470953,
+        "mean_arrival_seconds": 251.02941176470588
+      },
+      "v5_filtered": {
+        "cases": 40,
+        "arrivals": 36,
+        "collisions": 0,
+        "timeouts": 4,
+        "margin_breaches": 0,
+        "safe_arrivals": 36,
+        "rule_flagged_runs": 0,
+        "proposed_rule_counts": {
+          "rule17_hold": 406,
+          "rule17c_port": 143,
+          "clearance_prediction": 431,
+          "rule13_16_keep_clear": 48,
+          "rule14_inaction": 1,
+          "rule14_port": 28,
+          "rule15_cross_ahead": 5
+        },
+        "executed_rule_counts": {},
+        "interventions": 792,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": 20.05707869209638,
+        "mean_arrival_seconds": 248.86111111111111
+      },
+      "v6_raw": {
+        "cases": 40,
+        "arrivals": 8,
+        "collisions": 4,
+        "timeouts": 28,
+        "margin_breaches": 12,
+        "safe_arrivals": 8,
+        "rule_flagged_runs": 26,
+        "proposed_rule_counts": {
+          "clearance_prediction": 488,
+          "rule15_cross_ahead": 61,
+          "rule17_hold": 167,
+          "rule17c_port": 37,
+          "rule13_16_keep_clear": 151,
+          "rule14_inaction": 1,
+          "rule14_port": 2
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 488,
+          "rule15_cross_ahead": 61,
+          "rule17_hold": 167,
+          "rule17c_port": 37,
+          "rule13_16_keep_clear": 151,
+          "rule14_inaction": 1,
+          "rule14_port": 2
+        },
+        "interventions": 0,
+        "infeasible_decisions": 0,
+        "worst_clearance_m": -2.2973021230979134,
+        "mean_arrival_seconds": 281.625
+      },
+      "v6_filtered": {
+        "cases": 40,
+        "arrivals": 11,
+        "collisions": 0,
+        "timeouts": 29,
+        "margin_breaches": 1,
+        "safe_arrivals": 11,
+        "rule_flagged_runs": 1,
+        "proposed_rule_counts": {
+          "clearance_prediction": 722,
+          "rule13_16_keep_clear": 214,
+          "rule15_cross_ahead": 13,
+          "rule17_hold": 213,
+          "rule17c_port": 89,
+          "rule14_inaction": 1,
+          "rule14_port": 13
+        },
+        "executed_rule_counts": {
+          "clearance_prediction": 15
+        },
+        "interventions": 833,
+        "infeasible_decisions": 15,
+        "worst_clearance_m": 8.968963921043374,
+        "mean_arrival_seconds": 267.27272727272725
+      }
+    }
+  }
+}

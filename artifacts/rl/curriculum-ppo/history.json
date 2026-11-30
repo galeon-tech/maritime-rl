@@ -1,0 +1,10 @@
+{
+  "checkpoints": [
+    {
+      "steps": 602112,
+      "file": "checkpoint-602112.zip"
+    }
+  ],
+  "episodes": [],
+  "scope": "Final checkpoint only in the compact demo; reproduce full history locally"
+}

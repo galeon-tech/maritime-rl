@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maritime navigation • Replay</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#dce8ef;background:#0c1720}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1500px;margin:auto}h1{font-size:25px;margin:0 0 6px}p{color:#9eb2c1;margin:6px 0 20px;font-size:14px}.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0}label{display:grid;gap:6px;font-size:12px;color:#abc0ce}select,button{background:#203341;border:1px solid #456071;border-radius:6px;color:#fff;padding:10px;font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #61d9d0}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px}.panel{background:#13232e;border:1px solid #2a414f;border-radius:12px;padding:16px}canvas{display:block;width:100%;height:570px;background:#0d1c26;border-radius:8px}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:12px;margin:12px 0;color:#abc0ce}.own{color:#62dfcf}.target{color:#ffbd77}.timeline{display:flex;gap:10px;align-items:center}input[type=range]{width:100%;accent-color:#62dfcf}dt{font-size:12px;color:#9eb2c1}dd{margin:3px 0 16px;font-size:19px;font-variant-numeric:tabular-nums}.status{padding:10px;border-radius:6px;background:#233c46;margin:10px 0;font-size:13px}.warning{background:#50372a;color:#ffcf9b}.danger{background:#562f3a;color:#ffb9c4}h2{font-size:15px;margin:0 0 12px}#checks{font-size:13px;line-height:1.8}small{font-size:12px;color:#9eb2c1}.events{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.events button{font-size:12px}.time{white-space:nowrap;font-variant-numeric:tabular-nums} @media(max-width:850px){body{padding:12px}main{grid-template-columns:1fr}canvas{height:430px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><h1>Maritime navigation / Encounter replay</h1><p>Recorded simulation • 2D, perfect observations • Research prototype, not certified COLREG compliance</p></header>
+<div class="controls">
+<label>Scenario<select id="scenario"></select></label><label>Planner<select id="planner"></select></label><label>Target speed variation<select id="variant"></select></label>
+<button id="play" type="button">Play</button><button id="back" type="button" aria-label="Previous second">−1 s</button><button id="next" type="button" aria-label="Next second">+1 s</button>
+<label>Playback speed<select id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="15">15×</option><option value="30">30×</option></select></label>
+<label>Map extent<select id="extent"><option value="encounter">Own vessel + route</option><option value="all">All recorded tracks</option></select></label>
+</div>
+<main><section class="panel">
+<canvas id="map" role="img" aria-label="Plan view of own vessel, target, traces, command projection and exclusion polygons">Replay map requires JavaScript. The status panel contains numeric results.</canvas>
+<div class="legend"><span class="own">▲ Own vessel</span><span class="target">◆ Target</span><span>Solid: travelled path</span><span>Dashed teal: held-command projection</span><span>◇ Goal</span></div>
+<div class="timeline"><label for="scrub">Time</label><input id="scrub" type="range" min="0" value="0" step="1"><span id="time" class="time"></span></div>
+<div class="events"><button id="closest">Jump to minimum clearance</button><button id="failure">First infeasible replan</button><button id="reset">Reset</button></div>
+<small>The dashed path predicts holding the recorded command for up to 80 s; it is not a saved candidate-search tree. Disk outlines are the collision hulls; vessel symbols are enlarged for readability. The outer ring adds the configured clearance margin.</small>
+</section><aside><section class="panel"><h2>At this instant</h2><div id="state" class="status"></div><dl id="metrics"></dl><div id="fallback" class="status"></div></section>
+<section class="panel"><h2>Whole-run result</h2><div id="outcome" class="status"></div><div id="checks"></div><p id="summary"></p><small>Checks are limited trajectory proxies. An empty check list means unmonitored, not compliant.</small></section></aside></main>
+<script id="data" type="application/json">__REPLAY_DATA__</script>
+<script>
+'use strict';
+const runs=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+const canvas=$('map'),ctx=canvas.getContext('2d');let run,index=0,playing=false,last=0,carry=0;
+function options(el,values){el.replaceChildren(...values.map(value=>{let o=document.createElement('option');o.value=value;o.textContent=value;return o}));}
+const caseLabel=r=>r.evaluation_seed==null?r.scenario:r.scenario+' · seed '+r.evaluation_seed;
+options($('scenario'),[...new Set(runs.map(caseLabel))]);
+function selectScenario(){options($('planner'),[...new Set(runs.filter(r=>caseLabel(r)===$('scenario').value).map(r=>r.planner))]);selectPlanner();}
+function selectPlanner(){options($('variant'),runs.filter(r=>caseLabel(r)===$('scenario').value&&r.planner===$('planner').value).map(r=>r.variant));selectRun();}
+function pause(){playing=false;$('play').textContent='Play';carry=0;}
+function selectRun(){pause();run=runs.find(r=>caseLabel(r)===$('scenario').value&&r.planner===$('planner').value&&String(r.variant)===$('variant').value);index=0;$('scrub').max=run.trace.length;render();}
+function frame(){return index===0?{time:0,own:run.initial,target:run.initial_target,targets:run.initial_targets,role:'Not yet evaluated',infeasible:false,projection:[],clearance_m:null}:run.trace[index-1];}
+function render(){if(!run)return;let f=frame(),v=f.own,t=f.target;$('scrub').value=index;$('time').textContent=f.time+' / '+run.elapsed_s+' s';$('state').textContent=f.role.replaceAll('_',' ');
+let heading=((v.heading*180/Math.PI)%360+360)%360;
+let cells=[['Own speed',v.speed.toFixed(2)+' m/s'],['Heading / commanded',heading.toFixed(1)+'° / '+(index?(((f.course*180/Math.PI)%360+360)%360).toFixed(1)+'°':'—')],['Steering', (v.steering*180/Math.PI).toFixed(1)+'°'],['Last-step minimum clearance',index?f.clearance_m.toFixed(2)+' m':'—']];
+$('metrics').replaceChildren(...cells.flatMap(([a,b])=>{let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;return[dt,dd]}));
+$('fallback').textContent=f.infeasible?'No feasible sample: heading hold + deceleration':index?'Policy command — no safety certification':'Awaiting first planning cycle';$('fallback').className='status'+(f.infeasible?' danger':'');
+$('outcome').textContent=run.collision?'Hull collision':run.reached?'Goal reached':'Timed out';$('outcome').className='status'+(run.collision?' danger':run.margin_violation?' warning':'');
+$('checks').replaceChildren(...Object.entries(run.rule_checks).map(([key,value])=>{let d=document.createElement('div');d.textContent=(value?'✓ ':'✕ ')+key.replaceAll('_',' ');return d}));if(!Object.keys(run.rule_checks).length)$('checks').textContent='No rule monitor for this scenario';
+$('summary').textContent='Minimum clearance: '+run.minimum_clearance_m.toFixed(2)+' m · Required margin: '+run.margin_m+' m · Infeasible replans: '+run.infeasible_replans+(run.margin_violation?' · Margin breached':'');
+$('failure').disabled=!run.trace.some(f=>f.infeasible);
+const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+let points=[run.initial,run.goal,...run.trace.map(f=>f.own),...run.polygons.flat().map(p=>({x:p[0],y:p[1]}))];if($('extent').value==='all')points.push(...(run.initial_targets||[run.initial_target]),...run.trace.flatMap(f=>f.targets||[f.target]));
+let minx=Math.min(...points.map(p=>p.x))-70,maxx=Math.max(...points.map(p=>p.x))+70,miny=Math.min(...points.map(p=>p.y))-70,maxy=Math.max(...points.map(p=>p.y))+70;
+const scale=Math.min((w-90)/(maxx-minx),(h-75)/(maxy-miny)),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
+const X=x=>w/2+(x-cx)*scale,Y=y=>h/2-(y-cy)*scale;
+function line(points,color,dash=[],width=1.5){if(!points.length)return;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
+ctx.font='11px system-ui';ctx.fillStyle='#7996a7';let grid=scale>.7?50:100;
+for(let x=Math.ceil(minx/grid)*grid;x<=maxx;x+=grid){line([[x,miny],[x,maxy]],'#20333f',[],.7);ctx.fillText(x.toFixed(0),X(x)+3,h-12)}
+for(let y=Math.ceil(miny/grid)*grid;y<=maxy;y+=grid){line([[minx,y],[maxx,y]],'#20333f',[],.7);ctx.fillText(y.toFixed(0),8,Y(y)-3)}
+ctx.fillText('North ↑ (m)',12,20);ctx.fillText('East → (m)',w-85,h-12);
+for(let p of run.polygons){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)));ctx.closePath();ctx.fillStyle='#803e4277';ctx.fill();ctx.strokeStyle='#dc7c82';ctx.stroke();}
+line([[run.initial.x,run.initial.y],[run.goal.x,run.goal.y]],'#738997',[3,7]);
+line([[run.initial.x,run.initial.y],...run.trace.slice(0,index).map(f=>[f.own.x,f.own.y])],'#62dfcf',[],2);
+line([[run.initial_target.x,run.initial_target.y],...run.trace.slice(0,index).map(f=>[f.target.x,f.target.y])],'#ffbd77',[],2);
+(run.initial_targets||[]).slice(1).forEach((v,j)=>line([[v.x,v.y],...run.trace.slice(0,index).map(f=>[f.targets[j+1].x,f.targets[j+1].y])],'#ffbd77',[],1));
+line(f.projection,'#62dfcf',[6,5]);
+function disk(v,r,color,dash=[]){ctx.beginPath();ctx.arc(X(v.x),Y(v.y),r*scale,0,2*Math.PI);ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
+disk(v,v.radius+run.margin_m,'#62dfcf77',[3,4]);disk(v,v.radius,'#62dfcf');disk(t,t.radius,'#ffbd77');
+function ship(v,color,diamond=false){let x=X(v.x),y=Y(v.y);if(x<15||x>w-15||y<25||y>h-25){ctx.fillStyle=color;ctx.fillText('Target outside view — use All recorded tracks',20,40);return;}ctx.save();ctx.translate(x,y);ctx.rotate(v.heading);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(6,diamond?0:8);ctx.lineTo(0,diamond?10:4);ctx.lineTo(-6,diamond?0:8);ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();}
+ship(v,'#62dfcf');(f.targets||[t]).forEach(target=>{disk(target,target.radius,'#ffbd77');ship(target,'#ffbd77',true)});ctx.strokeStyle='#dbe8ef';ctx.strokeRect(X(run.goal.x)-5,Y(run.goal.y)-5,10,10);ctx.fillStyle='#dbe8ef';ctx.fillText('Goal',X(run.goal.x)+10,Y(run.goal.y)+4);
+}
+$('scenario').onchange=selectScenario;$('planner').onchange=selectPlanner;$('variant').onchange=selectRun;$('extent').onchange=render;
+$('play').onclick=()=>{if(index>=run.trace.length)index=0;playing=!playing;$('play').textContent=playing?'Pause':'Play';last=0;};
+$('scrub').oninput=()=>{pause();index=Number($('scrub').value);render()};
+$('back').onclick=()=>{pause();index=Math.max(0,index-1);render()};$('next').onclick=()=>{pause();index=Math.min(run.trace.length,index+1);render()};$('reset').onclick=()=>{pause();index=0;render()};
+$('closest').onclick=()=>{pause();index=run.trace.reduce((best,f,i)=>f.clearance_m<run.trace[best].clearance_m?i:best,0)+1;render()};
+$('failure').onclick=()=>{pause();let i=run.trace.findIndex(f=>f.infeasible);if(i>=0)index=i+1;render()};
+function animate(now){if(playing){if(last)carry+=(now-last)/1000*Number($('speed').value);if(carry>=1){index=Math.min(run.trace.length,index+Math.floor(carry));carry%=1;render();if(index===run.trace.length)pause();}}last=now;requestAnimationFrame(animate)}
+window.addEventListener('resize',render);selectScenario();requestAnimationFrame(animate);
+</script></body></html>

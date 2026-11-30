@@ -1,0 +1,28 @@
+{
+  "source_sha256": "f2df8b9e0862380dbec83c4e2bd31f5e6ab1806ff2117d3f9881429756f8cd15",
+  "version": "v6",
+  "observation_size": 205,
+  "actions": "105 joint commands: fine offsets/speeds, 8 exact encounter holds, direct goal course",
+  "steps": 602112,
+  "seed": 42,
+  "shield": false,
+  "workers": 4,
+  "elapsed_seconds": 473.6892845829716,
+  "selection": "Final checkpoint; no evaluation-based selection",
+  "hyperparameters": {
+    "n_envs": 4,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "ent_coef": 0,
+    "net_arch": [
+      128,
+      128
+    ]
+  },
+  "deadline": "scenario route / reference speed * 1.8 + startup and traffic allowances",
+  "checkpoint_sha256": "9b268ff01f824ccfdd05ec6356ccecf1833f962c71a3f336de7ca0f09ba45bfe"
+}

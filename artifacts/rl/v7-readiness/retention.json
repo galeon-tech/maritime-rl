@@ -1,0 +1,991 @@
+{
+  "scope": "Prespecified fixed empty-water probe, seeds 2500000\u20132500019, raw inference at 200704 and 602112 steps. Diagnostic only, not checkpoint selection.",
+  "cases": [
+    {
+      "seed": 2500000,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -0.3754055783825625,
+          "speed": 2.589545254013356,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -49.74232108905144,
+          "y": 374.9934001490414,
+          "heading": -0.12433980641238307,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1562.8681741144758,
+          "y": 2009.3389635250903,
+          "heading": -0.12433980641238307,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500001,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 1.6146649529376997,
+          "speed": 2.648097563760556,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 152.9812332480633,
+          "y": -123.07835882266815,
+          "heading": 1.9634740518929767,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 974.2032067792159,
+          "y": -2351.7925316449773,
+          "heading": 1.9634740518929767,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500002,
+      "config": {
+        "own": {
+          "x": -0.0,
+          "y": -0.0,
+          "heading": -1.7743493795028458,
+          "speed": 2.417256001649341,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -317.3039431235803,
+          "y": -75.37352770383471,
+          "heading": -1.6285544256395255,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -1900.9052196804028,
+          "y": 1693.0916530984964,
+          "heading": -1.6285544256395255,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500003,
+      "config": {
+        "own": {
+          "x": -0.0,
+          "y": -0.0,
+          "heading": -2.144505748993317,
+          "speed": 1.4935974450129414,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -271.7818658348472,
+          "y": -200.3192586828022,
+          "heading": -2.1990895807512096,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -2514.2339775585406,
+          "y": 398.28068756865264,
+          "heading": -2.1990895807512096,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500004,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 0.3104175920052956,
+          "speed": 2.2323644967744745,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -52.45020912656524,
+          "y": 409.2936627746242,
+          "heading": -0.050926783525715,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1706.0377295559992,
+          "y": 1889.2949122176274,
+          "heading": -0.050926783525715,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500005,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 1.8611146309699773,
+          "speed": 2.9179114236684276,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 187.3313035743265,
+          "y": -183.22101187351922,
+          "heading": 2.2072115416292863,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 377.84726560539843,
+          "y": -2517.3858353209434,
+          "heading": 2.2072115416292863,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500006,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 0.25984377302186124,
+          "speed": 1.6648739662394725,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 54.67221795691062,
+          "y": 312.383678456448,
+          "heading": 0.11146991127519623,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1989.0591639362153,
+          "y": 1588.5980115691207,
+          "heading": 0.11146991127519623,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500007,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -0.4159112635242299,
+          "speed": 2.6043961992353797,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -132.49310123033246,
+          "y": 181.78873866528826,
+          "heading": -0.577229856047373,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 526.0910916040236,
+          "y": 2490.628066037739,
+          "heading": -0.577229856047373,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500008,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 1.6561333699139524,
+          "speed": 1.4992293198824884,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 387.7260781837135,
+          "y": -134.91338210040493,
+          "heading": 1.848938096631234,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1236.5964016008506,
+          "y": -2225.045918525689,
+          "heading": 1.848938096631234,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500009,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -1.2109330974562174,
+          "speed": 0.9744831451984768,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -151.53942000315078,
+          "y": 168.1476787155806,
+          "heading": -0.8312645995385242,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -116.71595170014916,
+          "y": 2542.9072705505264,
+          "heading": -0.8312645995385242,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500010,
+      "config": {
+        "own": {
+          "x": -0.0,
+          "y": -0.0,
+          "heading": -2.366924918318654,
+          "speed": 1.9783261738070785,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -273.33260567189603,
+          "y": -90.52431645089052,
+          "heading": -2.0809288227833607,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -2449.7508531640274,
+          "y": 691.8964932864741,
+          "heading": -2.0809288227833607,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500011,
+      "config": {
+        "own": {
+          "x": -0.0,
+          "y": -0.0,
+          "heading": -2.2423246485891526,
+          "speed": 0.58969015168804,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -265.21761521891074,
+          "y": -249.37661302986092,
+          "heading": -2.4761218225634503,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -2527.3003256790876,
+          "y": -304.5538767153971,
+          "heading": -2.4761218225634503,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500012,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -1.6336161252929426,
+          "speed": 1.1261027939119381,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -360.86228159382506,
+          "y": 53.07504732146945,
+          "heading": -1.2783627222683078,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -1204.6712064024593,
+          "y": 2242.491312015465,
+          "heading": -1.2783627222683078,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500013,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -1.3617843041088422,
+          "speed": 1.9634459187373032,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -322.9718917562955,
+          "y": 153.7215760396897,
+          "heading": -1.1584135473849517,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -927.6748760285119,
+          "y": 2370.531443450073,
+          "heading": -1.1584135473849517,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500014,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 1.687744706242575,
+          "speed": 2.164695539812689,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 248.7735170734337,
+          "y": -66.25774051350238,
+          "heading": 1.8857202061822536,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1153.936556013215,
+          "y": -2269.0152984712026,
+          "heading": 1.8857202061822536,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500015,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 1.6760818428613007,
+          "speed": 1.0194240784478297,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 266.98064369379244,
+          "y": -19.89228324898132,
+          "heading": 1.3504135224894274,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 2149.950642150998,
+          "y": -1362.979176772158,
+          "heading": 1.3504135224894274,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500016,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -3.0005468489149605,
+          "speed": 0.5073224688793849,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 13.475389780387864,
+          "y": -346.82315255020075,
+          "heading": 3.095726305048819,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -1715.5764987590746,
+          "y": -1880.6374655700001,
+          "heading": 3.095726305048819,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500017,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": -0.15250037875787736,
+          "speed": 2.8824616655137327,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 2.15697595077836,
+          "y": 274.0856495849941,
+          "heading": -0.20236584420038328,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 1401.4914431576312,
+          "y": 2125.0462900266293,
+          "heading": -0.20236584420038328,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500018,
+      "config": {
+        "own": {
+          "x": -0.0,
+          "y": -0.0,
+          "heading": -1.8493789890500107,
+          "speed": 1.317874491849144,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": -236.8934518252995,
+          "y": -55.726332616572435,
+          "heading": -1.6177792647938245,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": -1882.5518874418144,
+          "y": 1713.4755297608608,
+          "heading": -1.6177792647938245,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    },
+    {
+      "seed": 2500019,
+      "config": {
+        "own": {
+          "x": 0.0,
+          "y": 0.0,
+          "heading": 0.28773795860783924,
+          "speed": 2.0018920405971636,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "goal": {
+          "x": 143.81600349839243,
+          "y": 263.69096414274276,
+          "heading": 0.5432379349659966,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "target": {
+          "x": 2471.309902335739,
+          "y": 610.4321146674058,
+          "heading": 0.5432379349659966,
+          "speed": 0,
+          "yaw_rate": 0.0,
+          "steering": 0.0,
+          "radius": 3.0
+        },
+        "extras": [],
+        "polygons": [],
+        "maneuvers": [],
+        "traffic_behaviors": [],
+        "generator_metadata": {
+          "version": "v4",
+          "difficulty": 0,
+          "active_contacts": 0,
+          "nominal_encounter_times": [],
+          "behaviors": [],
+          "attempt": 0,
+          "stress": false
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "arm": "raw",
+      "seed": 42,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "raw",
+      "seed": 42,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "raw",
+      "seed": 43,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "raw",
+      "seed": 43,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "raw",
+      "seed": 44,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "raw",
+      "seed": 44,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 42,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 42,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 43,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 43,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 44,
+      "steps": 200704,
+      "cases": 20,
+      "arrivals": 20
+    },
+    {
+      "arm": "filtered",
+      "seed": 44,
+      "steps": 602112,
+      "cases": 20,
+      "arrivals": 20
+    }
+  ]
+}

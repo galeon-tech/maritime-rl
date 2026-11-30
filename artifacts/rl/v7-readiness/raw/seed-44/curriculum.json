@@ -1,0 +1,36 @@
+{
+  "gated": true,
+  "stage": 3,
+  "transitions": [
+    {
+      "step": 68292,
+      "from_stage": 0,
+      "to_stage": 1,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.0,
+      "safe": 0.75
+    },
+    {
+      "step": 164816,
+      "from_stage": 1,
+      "to_stage": 2,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.07,
+      "safe": 0.62
+    },
+    {
+      "step": 529848,
+      "from_stage": 2,
+      "to_stage": 3,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.9,
+      "collision": 0.09,
+      "safe": 0.6
+    }
+  ]
+}

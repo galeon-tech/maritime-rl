@@ -1,0 +1,46 @@
+{
+  "gated": true,
+  "stage": 4,
+  "transitions": [
+    {
+      "step": 68292,
+      "from_stage": 0,
+      "to_stage": 1,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.0,
+      "safe": 0.75
+    },
+    {
+      "step": 127992,
+      "from_stage": 1,
+      "to_stage": 2,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.75,
+      "collision": 0.0,
+      "safe": 0.75
+    },
+    {
+      "step": 177144,
+      "from_stage": 2,
+      "to_stage": 3,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.86,
+      "collision": 0.0,
+      "safe": 0.86
+    },
+    {
+      "step": 242680,
+      "from_stage": 3,
+      "to_stage": 4,
+      "reason": "readiness",
+      "episodes": 100,
+      "arrival": 0.87,
+      "collision": 0.0,
+      "safe": 0.8
+    }
+  ]
+}

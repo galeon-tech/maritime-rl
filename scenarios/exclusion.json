@@ -1,0 +1,49 @@
+{
+  "own": {
+    "x": 0,
+    "y": 0,
+    "heading": 0,
+    "speed": 3.0,
+    "yaw_rate": 0.0,
+    "steering": 0.0,
+    "radius": 3.0
+  },
+  "target": {
+    "x": 1000,
+    "y": 1000,
+    "heading": 0,
+    "speed": 0,
+    "yaw_rate": 0.0,
+    "steering": 0.0,
+    "radius": 3.0
+  },
+  "goal": {
+    "x": 0,
+    "y": 600,
+    "heading": 0,
+    "speed": 3.0,
+    "yaw_rate": 0.0,
+    "steering": 0.0,
+    "radius": 3.0
+  },
+  "polygons": [
+    [
+      [
+        -15,
+        130
+      ],
+      [
+        15,
+        130
+      ],
+      [
+        15,
+        170
+      ],
+      [
+        -15,
+        170
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marine-autonomy-bench"
+version = "0.1.0"
+description = "Reinforcement learning for maritime navigation with a 2D simulator and replay UI"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+readme = "README.md"
+authors = [{name = "Galeon Engineering", email = "admin@galeonindustries.com"}]
+
+[project.optional-dependencies]
+rl = ["gymnasium>=1.0,<2", "stable-baselines3>=2.4,<3"]
+
+[project.scripts]
+marine-bench = "maritime.cli:main"
+maritime-rl = "maritime.rl.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["maritime*"]
+
+[tool.setuptools.package-data]
+maritime = ["replay.html"]

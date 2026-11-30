@@ -1,0 +1,25 @@
+{
+  "version": "v7",
+  "arm": "raw",
+  "seed": 44,
+  "steps": 602112,
+  "shield": false,
+  "elapsed_seconds": 330.67591945797903,
+  "selection": "Final prespecified checkpoint; no outcome-based selection",
+  "rehearsal": "60% current stage; 20% clear; 20% other earlier stages (clear at stage 1)",
+  "hyperparameters": {
+    "n_envs": 4,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "ent_coef": 0,
+    "net_arch": [
+      128,
+      128
+    ]
+  },
+  "checkpoint_sha256": "54d8f01eab1c2451b8558f25add91846d777c8fc9c7d6000fe8b7b362fbe6d12"
+}

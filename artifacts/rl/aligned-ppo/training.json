@@ -1,0 +1,29 @@
+{
+  "source_sha256": "d4ae7aa2cdfabca9af52d73b72f5accac7aab6213e17fe96de1b297a92e16b9d",
+  "version": "v5",
+  "observation_size": 205,
+  "actions": "categorical course offsets and speeds; no clipping",
+  "steps": 602112,
+  "seed": 42,
+  "shield": true,
+  "elapsed_seconds": 5565.069097165979,
+  "selection": "Final checkpoint; no evaluation-based selection",
+  "hyperparameters": {
+    "n_envs": 4,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "ent_coef": 0,
+    "net_arch": [
+      128,
+      128
+    ]
+  },
+  "deadline": "scenario route / reference speed * 1.8 + startup and traffic allowances",
+  "checkpoint_sha256": "691424e33f37a09df9ad0df4ae87d0640bfbbb3dcd1155f45373daeb5f2c86c8",
+  "workers": 1,
+  "source_note": "Fingerprint records files at completion. Optional parallel orchestration and history wording were added during this sequential run; environment dynamics, observations, rewards and filter were unchanged."
+}

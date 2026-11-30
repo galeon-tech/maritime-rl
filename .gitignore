@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+web/node_modules/
+web/dist/
+# Local experiment outputs. Curated, checksummed demo files live in artifacts/.
+results/
+
+# Local packaging and test caches.
+*.egg-info/
+build/
+dist/
+.pytest_cache/
