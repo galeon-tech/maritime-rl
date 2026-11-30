@@ -7,9 +7,7 @@ filter can check and replace its commands.
 The project includes a [Gymnasium](https://gymnasium.farama.org/) environment, a synthetic scenario generator,
 PPO training, planner baselines, paired evaluation and a React replay interface.
 
-[![Navigation policy learning replay](docs/media/learning-demo.jpg)](docs/media/learning-demo.mp4)
-
-[Watch the screen recording](docs/media/learning-demo.mp4) · Recorded from the React UI.
+https://github.com/user-attachments/assets/7c7bc53d-aa2a-46ad-a95d-28f1023cae6e
 
 Watch checkpoint progression and recorded training episodes in the React UI.
 See [experiment results and reproduction](docs/experiments.md).
