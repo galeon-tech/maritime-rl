@@ -29,6 +29,7 @@ type Episode = {
   sample: string | null;
 };
 export function Training({
+  experiments,
   checkpoints,
   selected,
   onCheckpoint,
@@ -38,6 +39,7 @@ export function Training({
   version,
   onVersion,
 }: {
+  experiments: boolean;
   checkpoints: Checkpoint[];
   selected: string;
   onCheckpoint: (id: string) => void;
@@ -134,45 +136,45 @@ export function Training({
         Learning history · {episodes.length.toLocaleString()} completed episodes
       </summary>
       <p>
-        {versionLabel(version)}
-        {version.startsWith("v7") ? "." : " training run, seed 42."} Rewards
-        differ between versions; compare arrival and collision rates, not return
-        magnitudes. Curves show rolling means over up to 100 actual training
-        episodes. Replay checkpoints on the same scenario to compare behaviour.
-        V5 training curves include safety-filter interventions; they do not
-        measure the unfiltered policy. V6 training executes proposed actions
-        without overrides. V7 retains easier scenarios and advances only after
-        readiness thresholds are met; filtered-training baselines are labelled
-        separately.
+        {experiments
+          ? versionLabel(version)
+          : "PPO navigation policy · seed 42"}
+        . Replay saved checkpoints or recorded training episodes. Charts show
+        rolling averages over up to 100 episodes; dashed lines mark difficulty
+        increases.
       </p>
       {error && <p role="alert">{error}</p>}
-      <label className="select-field">
-        Training version
-        <select
-          value={version}
-          disabled={busy}
-          onChange={(e) => onVersion(e.target.value)}
-        >
-          <option value="v1">V1 · original generator</option>
-          <option value="v2">V2 · expanded generator</option>
-          <option value="v3">V3 · revised rewards + curriculum</option>
-          <option value="v4">V4 · sustained traffic + COLREG rewards</option>
-          <option value="v5">V5 · aligned rules + safety filter</option>
-          <option value="v6">V6 · exact holds + unfiltered training</option>
-          {["v7", "v7s43", "v7s44", "v7f42", "v7f43", "v7f44"].map((v) => (
-            <option key={v} value={v}>
-              {versionLabel(v)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {experiments && (
+        <label className="select-field">
+          Training version
+          <select
+            value={version}
+            disabled={busy}
+            onChange={(e) => onVersion(e.target.value)}
+          >
+            <option value="v1">V1 · original generator</option>
+            <option value="v2">V2 · expanded generator</option>
+            <option value="v3">V3 · revised rewards + curriculum</option>
+            <option value="v4">V4 · sustained traffic + COLREG rewards</option>
+            <option value="v5">V5 · aligned rules + safety filter</option>
+            <option value="v6">V6 · exact holds + unfiltered training</option>
+            {["v7", "v7s43", "v7s44", "v7f42", "v7f43", "v7f44"].map((v) => (
+              <option key={v} value={v}>
+                {versionLabel(v)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="movie-actions">
-        <button
-          disabled={busy || !checkpoints.some((c) => c.version === "v2")}
-          onClick={() => onWatch("versions", [])}
-        >
-          Compare policy learning movies
-        </button>
+        {experiments && (
+          <button
+            disabled={busy || !checkpoints.some((c) => c.version === "v2")}
+            onClick={() => onWatch("versions", [])}
+          >
+            Compare policy learning movies
+          </button>
+        )}
         <button
           disabled={busy || !history.length}
           onClick={() => onWatch("suite", [])}
@@ -198,18 +200,10 @@ export function Training({
         </button>
       </div>
       <p>
-        V5, V6, V7 and cross-version checkpoint movies use scenario-specific
-        deadlines and the selected safety-filter setting. Individual V1–V4
-        movies retain the original protocol. Version comparison: checkpoints are
-        ordered by training steps (V7 uses seed 42 representatives; other seeds
-        are individually selectable), alternating available versions at matching
-        steps. Denser snapshots and longer runs appear where available. Rotating
-        scenarios: one encounter per checkpoint, cycling through canonical and
-        sustained-traffic examples. Outcomes across different scenes are not a
-        learning metric. Same scenario: evaluate each saved policy from
-        untrained to final on your configured encounter. Actual training: play
-        the sampled exploratory episodes on their original, changing scenarios.
-        Movies autoplay at 30×; adjust speed below the map.
+        Rotating scenarios show one encounter per checkpoint. Use the same
+        scenario to compare learning progress directly. Playback uses the
+        selected safety-filter setting; actual training episodes show the
+        actions recorded during training.
       </p>
       <div className="training-charts">
         <div>

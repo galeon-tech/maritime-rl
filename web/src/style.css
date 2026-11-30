@@ -660,22 +660,6 @@ footer span {
   flex-wrap: wrap;
 }
 
-.learning-overlay {
-  padding: 12px 18px;
-  background: #173c4b;
-  color: #f0faf8;
-  border-bottom: 1px solid #40616c;
-}
-.learning-overlay strong {
-  display: block;
-  font-size: 20px;
-}
-.learning-overlay small {
-  display: block;
-  color: #b4ccd3;
-  margin-top: 4px;
-}
-
 .map .map-telemetry {
   position: static;
   width: auto;
@@ -693,9 +677,6 @@ footer span {
 }
 .map-telemetry .telemetry-note {
   grid-column: 1/-1;
-}
-.learning-overlay {
-  overflow-wrap: anywhere;
 }
 .safety-status {
   padding: 10px 18px;
@@ -790,4 +771,13 @@ main {
 .evaluation-danger {
   color: #a83529;
   font-weight: 700;
+}
+
+.experiment-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--muted);
 }

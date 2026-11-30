@@ -99,14 +99,6 @@ export function NavigationMap({
           <button onClick={() => Z(1)}>Reset view</button>
         </div>
       </div>
-      {learning && (
-        <div className="learning-overlay">
-          <strong>{learning}</strong>
-          <small>
-            Saved snapshots · training steps between snapshots are skipped
-          </small>
-        </div>
-      )}
       <div
         className={`safety-status ${crashed ? "collision" : arrived ? "arrival" : close ? "too-close" : ""}`}
         role="status"
@@ -318,6 +310,35 @@ export function NavigationMap({
         <text x="25" y="473" className="axis">
           50 m
         </text>
+        {learning && (
+          <g aria-label={learning} pointerEvents="none">
+            <rect
+              x="760"
+              y="16"
+              width="424"
+              height="76"
+              rx="10"
+              fill="#0b2430"
+              fillOpacity="0.95"
+              stroke="#42616e"
+            />
+            <text
+              x="1164"
+              y="48"
+              textAnchor="end"
+              fill="#e5f2f4"
+              fontSize="25"
+              fontWeight="700"
+            >
+              {learning.match(/N = .*? training steps/)?.[0] || learning}
+            </text>
+            <text x="1164" y="74" textAnchor="end" fill="#9eb9c3" fontSize="14">
+              {r.source
+                ? `Recorded training · episode ${r.episode}`
+                : "Policy checkpoint · training steps collected"}
+            </text>
+          </g>
+        )}
       </svg>
       <div className="map-legend">
         <span className="teal">▲ {runLabel(r) || r.planner}</span>

@@ -94,6 +94,7 @@ function Field({
   );
 }
 function App() {
+  const [experiments, Experiments] = useState(false);
   const [protocol, Protocol] = useState("v5"),
     [shield, Shield] = useState(true);
   const [checkpoints, CP] = useState<Checkpoint[]>([]),
@@ -464,11 +465,13 @@ function App() {
                     value={checkpoint}
                     onChange={(e) => SetCP(e.target.value)}
                   >
-                    {checkpoints.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.label}
-                      </option>
-                    ))}
+                    {checkpoints
+                      .filter((c) => experiments || c.version === "v7")
+                      .map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.label}
+                        </option>
+                      ))}
                   </select>
                 </label>
               )}
@@ -696,15 +699,17 @@ function App() {
               >
                 Compare sampling vs PPO
               </button>
-              <button
-                type="button"
-                className="run"
-                disabled={!checkpoints.some((c) => c.version === "v2")}
-                onClick={(e) => execute(e, true, true)}
-              >
-                Compare sampling / V1 / V2 / V3 / V4
-                {protocol === "v5" ? " / V5 / V6 / V7" : ""}
-              </button>
+              {experiments && (
+                <button
+                  type="button"
+                  className="run"
+                  disabled={!checkpoints.some((c) => c.version === "v2")}
+                  onClick={(e) => execute(e, true, true)}
+                >
+                  Compare sampling / V1 / V2 / V3 / V4
+                  {protocol === "v5" ? " / V5 / V6 / V7" : ""}
+                </button>
+              )}
               <p className="hint">
                 PPO uses default dynamics, 3 m/s cruise and a 20 m margin.
                 Scenario and contact edits apply to both methods.
@@ -757,10 +762,33 @@ function App() {
               feasible fallback
             </div>
           )}
-          <Evaluation />
-          <Evaluation version="v6" />
-          <Evaluation7 />
+          <label className="experiment-toggle">
+            <input
+              type="checkbox"
+              checked={experiments}
+              disabled={busy}
+              onChange={(e) => {
+                Experiments(e.target.checked);
+                if (!e.target.checked) {
+                  Version("v7");
+                  const cp = checkpoints
+                    .filter((c) => c.version === "v7")
+                    .sort((a, b) => b.steps - a.steps)[0];
+                  if (cp) SetCP(cp.id);
+                }
+              }}
+            />{" "}
+            Show research experiments
+          </label>
+          {experiments && (
+            <>
+              <Evaluation />
+              <Evaluation version="v6" />
+              <Evaluation7 />
+            </>
+          )}
           <Training
+            experiments={experiments}
             checkpoints={checkpoints}
             selected={checkpoint}
             onCheckpoint={(id) => {
